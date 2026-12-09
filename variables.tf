@@ -19,6 +19,10 @@ Optional:
     - port_override (block):
         - endpoint_port (required)
         - listener_port (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +44,11 @@ EOT
       endpoint_port = number
       listener_port = number
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

@@ -27,5 +27,14 @@ resource "aws_globalaccelerator_endpoint_group" "globalaccelerator_endpoint_grou
       listener_port = port_override.value.listener_port
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
